@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React Native Quiz</title>
+  <style>
+    body {
+      background-color: #7e7c7c;
+      font-family: Arial, sans-serif;
+    }
+
+    .quiz-container {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 700px;
+      margin: 2em auto;
+      padding: 2em;
+      background-color: rgb(253, 251, 251);
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      margin-top: 1em;
+    }
+
+    .choice {
+      font-size: 1em;
+      display: block;
+      margin: 5px 0;
+      padding: 0.7em 1em;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      text-align: left;
+    }
+
+    .choice:hover {
+      background-color: #2980b9;
+    }
+
+    .choice.correct {
+      background-color: #2ecc71 !important;
+    }
+
+    .choice.incorrect {
+      background-color: #e74c3c !important;
+    }
+
+    #feedback {
+      margin-top: 1em;
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+
+    .summary {
+      margin-top: 2em;
+    }
+
+    .summary h2 {
+      margin-bottom: 1em;
+    }
+
+    .summary-item {
+      margin-bottom: 1.5em;
+      padding: 1em;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary-item.correct-answer {
+      background-color: #e8f5e9;
+      border-left: 5px solid #2ecc71;
+    }
+
+    .summary-item.incorrect-answer {
+      background-color: #ffebee;
+      border-left: 5px solid #e74c3c;
+    }
+
+    .summary-item p {
+      margin: 0.5em 0;
+    }
+
+    .correct-text {
+      color: #2ecc71;
+      font-weight: bold;
+    }
+
+    .incorrect-text {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+    
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1em;
+    }
+    
+    .summary-table th {
+      background-color: #f2f2f2;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="quiz-container">
+    <h1 style="color: rgb(233, 0, 0);">REACT NATIVE</h1>
+
+    <div class="question">
+      <p id="question-text">Question 1: Who developed Python Programming Language?</p>
+      <div class="choices">
+        <button class="choice" onclick="checkAnswer(0)">Guido van Rossum</button>
+        <button class="choice" onclick="checkAnswer(1)">Niene Stom</button>
+        <button class="choice" onclick="checkAnswer(2)">Wick van Rossum</button>
+        <button class="choice" onclick="checkAnswer(3)">Rasmus Lerdorf</button>
+      </div>
+      <p id="feedback"></p>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: " What is React Native primarily used for?",
+        choices: [" Backend development", "Game development", "Building cross-platform mobile apps", " Desktop application development"],
+        correct: 2
+      },
+      {
+        question: " Which company developed React Native?",
+        choices: ["Google", "Microsoft", "Apple", "Meta (Facebook"],
+        correct: 3
+      },
+      {
+        question: "What is the default programming language used in React Native components?",
+        choices: ["Java", "TypeScript", "Swift", "JavaScript"],
+        correct: 3
+      },
+      {
+        question: " How do you style components in React Native?",
+        choices: ["Using HTML and CSS directly", "Using XML", "Using the StyleSheet API or inline styles", "Using SCSS files"],
+        correct: 2
+      },
+      {
+        question: "Which of the following is used to navigate between screens in React Native apps?",
+        choices: ["Redux", "React Router", "Axios", "React Navigation"],
+        correct: 3
+      },
+      {
+        question: "What does JSX stand for in React Native?",
+        choices: [" JavaScript Extended", " Java Syntax Extension", "JavaScript XML", "JSON XML Syntax"],
+        correct: 2
+      },
+      {
+        question: "Which command is used to create a new React Native project using Expo CLI?",
+        choices: ["npx react-native init MyApp", "expo start", "expo create MyApp", "npx create-expo-app MyApp"],
+        correct: 3
+      },
+      {
+        question: "What hook is used to manage state in functional components?",
+        choices: ["useEffect()", "useState()", "useReducer()", "useContext()"],
+        correct: 1
+      },
+      {
+        question: " Which lifecycle method is used in class components to run code after the component mounts?",
+        choices: [" componentDidMount()", "componentWillUnmount()", "render()", "shouldComponentUpdate()"],
+        correct: 0
+      },
+      {
+        question: "Which of the following is NOT a core React Native component?",
+        choices: ["View", "Text", " Button", "Div"],
+        correct: 3
+      }
+    ];
+
+    let currentQuestion = 0;
+    let correctAnswers = 0;
+    const userSelections = [];
+
+    function showQuestion() {
+      const questionText = document.getElementById("question-text");
+      questionText.textContent = `Question ${currentQuestion + 1}: ${questions[currentQuestion].question}`;
+
+      const choices = document.querySelectorAll(".choice");
+      choices.forEach((choice, index) => {
+        choice.textContent = questions[currentQuestion].choices[index];
+        choice.classList.remove("correct", "incorrect");
+        choice.disabled = false;
+      });
+
+      const feedback = document.getElementById("feedback");
+      feedback.textContent = "";
+    }
+
+    function checkAnswer(selected) {
+      const choices = document.querySelectorAll(".choice");
+      const feedback = document.getElementById("feedback");
+      const correctIndex = questions[currentQuestion].correct;
+
+      userSelections.push({
+        question: questions[currentQuestion].question,
+        selected: selected,
+        correct: correctIndex
+      });
+
+      choices.forEach((choice, index) => {
+        choice.disabled = true;
+        if (index === correctIndex) {
+          choice.classList.add("correct");
+        }
+      });
+
+      if (selected === correctIndex) {
+        feedback.textContent = "Correct!";
+        correctAnswers++;
+      } else {
+        feedback.textContent = "Incorrect!";
+        choices[selected].classList.add("incorrect");
+      }
+
+      setTimeout(() => {
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+          showQuestion();
+        } else {
+          showSummary();
+        }
+      }, 2000);
+    }
+
+    function showSummary() {
+      const quizContainer = document.querySelector(".quiz-container");
+      quizContainer.innerHTML = `
+        <h1 style="color: red;">DEBUGGING IN PYTHON</h1>
+        <h2>Quiz Summary</h2>
+        <table class="summary-table" border="1" cellspacing="0" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>Question</th>
+                    <th>Your Answer</th>
+                    <th>Correct Answer</th>
+                </tr>
+            </thead>
+            <tbody class="summary"></tbody>
+        </table>
+      `;
+
+      const summaryTable = document.querySelector(".summary");
+
+      userSelections.forEach((selection, index) => {
+        const questionObj = questions[index];
+        const isCorrect = selection.selected === selection.correct;
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${selection.question}</td>
+            <td class="${isCorrect ? 'correct-text' : 'incorrect-text'}">${questionObj.choices[selection.selected]}</td>
+            <td>${questionObj.choices[selection.correct]}</td>
+        `;
+
+        summaryTable.appendChild(row);
+      });
+
+      const totalCorrect = document.createElement("p");
+      totalCorrect.innerHTML = `<strong>You got ${correctAnswers} out of ${questions.length} questions correct.</strong><br><button onclick="openland()" style="padding: 8px 16px; background-color: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer;">Home</button>`;
+      totalCorrect.style.fontSize = "1.2em";
+      totalCorrect.style.marginTop = "1.5em";
+      quizContainer.appendChild(totalCorrect);
+    }
+
+    function openland() {
+      window.open('index.html', '_self');
+    }
+
+    // Initialize the quiz
+    showQuestion();
+  </script>
+</body>
+
+</html>

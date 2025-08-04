@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Quiz Event</title>
+  <!-- Add Font Awesome CDN for social media icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      background: url('tec image.jpg') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; 
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: -1;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px 5px;
+      animation: fadeIn 1s ease-out, float 3s ease-in-out infinite alternate;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.8em;
+      color: #7adff8;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .video-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .video-container video {
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      opacity: 0.3;
+    }
+
+    .about-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 20px;
+      background-color: rgba(255, 255, 255, 0.1);
+      margin: 40px auto;
+      max-width: 1000px;
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transform: translateY(20px);
+      opacity: 0;
+      animation: slideUp 0.8s ease-out 0.2s forwards, pulse 4s ease-in-out infinite;
+    }
+
+    .about-section img {
+      border-radius: 20%;
+      width: 150px;
+      height: 180px;
+      object-fit: cover;
+      margin: 20px;
+      border: 1px solid #000000;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+      filter: grayscale(30%);
+    }
+
+    .about-section img:hover {
+      transform: scale(1.05) rotate(2deg);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      filter: grayscale(0%);
+    }
+
+    .about-content {
+      max-width: 500px;
+      margin: 2px;
+    }
+
+    .about-content h2 {
+      margin-top: 0;
+      color: #000000;
+      text-align: center;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .about-content p {
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: #f0f0f0;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+      padding: 20px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: slideUp 0.8s ease-out 0.4s forwards;
+    }
+
+    .box:hover {
+      background-image: url('tec image 1.jpg'); 
+      background-color: rgba(0, 0, 0, 0.5); 
+      transform: scale(1.02) translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      text-align:center;
+      font-family:Georgia, 'Times New Roman', Times, serif;
+      color: #00ffea;
+      margin: 30px 0;
+      opacity: 0;
+      animation: fadeIn 1s ease-out 0.6s forwards, textGlow 2s ease-in-out infinite alternate;
+    }
+
+    .quiz-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      opacity: 0;
+      animation: fadeIn 1s ease-out 0.8s forwards;
+    }
+
+    .quiz-box {
+      background-color: #000000;
+      border-radius: 10px;
+      width: 200px;
+      text-align: center;
+      padding: 20px;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      color: black;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .quiz-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('tec imaga 2.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .quiz-box h3 {
+      color: rgb(147, 37, 151);
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+
+    .quiz-box p {
+      color: rgb(0, 0, 0);
+      font-weight: bold;
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quiz-box:hover {
+      transform: translateY(-5px) scale(1.05) rotateY(10deg);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .quiz-box:hover h3 {
+      color: #fa0000;
+      text-shadow: 0 0 10px rgba(127, 0, 212, 0.7);
+    }
+
+    .quiz-box:hover::before {
+      opacity: 0.8;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { 
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to { 
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.01); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes textGlow {
+      from { text-shadow: 0 0 5px rgba(122, 223, 248, 0.5); }
+      to { text-shadow: 0 0 15px rgba(122, 223, 248, 0.9); }
+    }
+
+    /* Staggered animations for quiz boxes */
+    .quiz-box:nth-child(1) { 
+      animation: slideUp 0.6s ease-out 1s forwards, shake 0.5s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+    .quiz-box:nth-child(2) { 
+      animation: slideUp 0.6s ease-out 1.1s forwards, shake 0.5s ease-in-out infinite alternate 0.1s;
+      animation-play-state: paused;
+    }
+    .quiz-box:nth-child(3) { 
+      animation: slideUp 0.6s ease-out 1.2s forwards, shake 0.5s ease-in-out infinite alternate 0.2s;
+      animation-play-state: paused;
+    }
+    .quiz-box:nth-child(4) { 
+      animation: slideUp 0.6s ease-out 1.3s forwards, shake 0.5s ease-in-out infinite alternate 0.3s;
+      animation-play-state: paused;
+    }
+    .quiz-box:nth-child(5) { 
+      animation: slideUp 0.6s ease-out 1.4s forwards, shake 0.5s ease-in-out infinite alternate 0.4s;
+      animation-play-state: paused;
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(-1deg); }
+      100% { transform: rotate(1deg); }
+    }
+
+    /* Video overlay effect */
+    .video-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .video-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .video-overlay video {
+      max-width: 80%;
+      max-height: 80%;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(0,255,234,0.5);
+    }
+
+    .close-video {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .close-video:hover {
+      transform: rotate(90deg);
+    }
+
+    footer {
+      background-color: #000;
+      border-radius: 1px;
+      padding: 25px;
+      margin-top: 20px;
+    }
+
+    .social-icons {
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      margin: 0 15px;
+      color: white;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.2);
+    }
+
+    .social-icons .fa-instagram:hover {
+      color: #e1306c; /* Instagram color */
+    }
+
+    .social-icons .fa-facebook:hover {
+      color: #3b5998; /* Facebook color */
+    }
+
+     .social-icons .fa-github:hover {
+      color: #d9ee61; /* Facebook color */
+    }
+
+    .social-icons i {
+      font-size: 28px;
+    }
+    
+    footer p {
+      text-align: center;
+      color: wheat;
+      margin: 10px 0 0 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="video-container">
+    <video autoplay muted loop>
+      <source src="background-video.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <div class="video-overlay" id="videoOverlay">
+    <span class="close-video" onclick="closeVideo()">×</span>
+    <video controls id="featureVideo">
+      <source src="feature-video.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <header>
+    <h1>Welcome to My Quiz Event</h1>
+  </header>
+
+  <div class="box">
+    <section class="about-section">
+      <img src="kishan kumar.jpg" alt="Kishan Kumar" onclick="playFeatureVideo()">
+      <div class="about-content">
+        <h2>About Me</h2>
+        <p>Hello! I am Kishan kumar, a professional web developer with a passion for creating dynamic and responsive web applications. I love coding and constantly seek to improve my skills.</p>
+        <p>With a background in both front-end and back-end development, I enjoy working on challenging projects that require both technical and creative solutions.</p>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <h1>React Native</h1>
+  </div>
+
+  <div class="quiz-container">
+    <a href="http://127.0.0.1:5500/quiz%201.html"> 
+      <div class="quiz-box" onclick="quiz1()" onmouseenter="startShake(this)" onmouseleave="stopShake(this)">
+        <h3>QUIZ 1</h3>
+      </div>
+    </a>
+    <a href="http://127.0.0.1:5500/quiz%202.html">
+      <div class="quiz-box" onclick="quiz2()" onmouseenter="startShake(this)" onmouseleave="stopShake(this)">
+      <h3>QUIZ 2</h3>
+    </div>
+  </a>
+    <a href="http://127.0.0.1:5500/quiz%203.html">
+      <div class="quiz-box" onclick="quiz3()" onmouseenter="startShake(this)" onmouseleave="stopShake(this)">
+      <h3>QUIZ 3</h3>
+    </div>
+  </a>
+    <a href="http://127.0.0.1:5500/quiz%204.html">
+      <div class="quiz-box" onclick="quiz4()" onmouseenter="startShake(this)" onmouseleave="stopShake(this)">
+      <h3>QUIZ 4</h3>
+    </div>
+  </a>
+    <a href="http://127.0.0.1:5500/quiz%205.html">
+      <div class="quiz-box" onclick="quiz5()" onmouseenter="startShake(this)" onmouseleave="stopShake(this)">
+      <h3>QUIZ 5</h3>
+    </div>
+  </div>
+</a>
+
+  <script>
+    function quiz1() {
+      window.location.href = "quiz1.html";
+    }
+    function quiz2() {
+      window.location.href="quiz2.html";
+    }
+    function quiz3() {
+       window.location.href="quiz3.html";
+    }
+    function quiz4() {
+       window.location.href="quiz4.html";
+    }
+    function quiz5() {
+       window.location.href="quiz5.html";
+    }
+    
+
+    function playFeatureVideo() {
+      const overlay = document.getElementById('videoOverlay');
+      const video = document.getElementById('featureVideo');
+      overlay.classList.add('active');
+      video.play();
+    }
+
+    function closeVideo() {
+      const overlay = document.getElementById('videoOverlay');
+      const video = document.getElementById('featureVideo');
+      video.pause();
+      overlay.classList.remove('active');
+    }
+
+    function startShake(element) {
+      element.style.animationPlayState = 'running';
+    }
+
+    function stopShake(element) {
+      element.style.animationPlayState = 'paused';
+    }
+
+    // Add intersection observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animated');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.quiz-box, .about-section, h1').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+  <footer>
+    <div class="social-icons">   
+      <a href="https://www.instagram.com/itz_me_kishan_005/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.facebook.com/kishan.519186" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://github.com/dashboard" target="_blank"><i class="fab fa-github"></i></a>
+    </div>
+    <p>© 2025 Qvesys Info Tech.</p>
+  </footer>
+</body>
+</html>
